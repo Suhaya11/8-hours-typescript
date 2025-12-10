@@ -1,102 +1,63 @@
-class Coder {
-  secondLang!: string;
-  // by Adding ! is removes the error of not initialized which is not recomended for begginers
-  constructor(
-    public readonly name: string,
-    public music: string,
-    private age: number,
-    protected lang: string = "Typescipt"
-  ) {}
-  public getAge() {
-    return `I'm ${this.age} years old`;
-  }
+interface transactionsObj {
+  readonly [index: string]: number;
+  pizza: number;
+  boha: number;
+  kunu: number;
 }
-const suhaya = new Coder("sulaiman ", "Liya-Liya", 23, "Typescript");
-console.log(suhaya.getAge());
+// }interface transactions{
+//     pizza: number,
+//     boha: number,
+//     kunu:number
+// }
+const todaysTransactions: transactionsObj = {
+  pizza: 30,
+  boha: -23,
+  kunu: 33,
+};
+const kunus: string = "kunu";
+console.log(todaysTransactions[kunus]);
+console.log(todaysTransactions.kunu);
+console.log(todaysTransactions["kunu"]);
 
-class WebDev extends Coder {
-  constructor(
-    public computer: string,
-    name: string,
-    music: string,
-    age: number,
-    lang: string
-  ) {
-    super(name, music, age, lang);
+const todaysNet = (obj: transactionsObj) => {
+  let total = 0;
+  for (let index in obj) {
+    total += obj[index];
   }
-  getComputer() {
-    return `I'm coding ${this.lang} with my ${this.computer}`;
-  }
-}
-const sulaiman = new WebDev(
-  "Lenovo X260",
-  "sulaiman",
-  "Liya Liya",
-  29,
-  "javaScript"
-);
-console.log(sulaiman.getComputer());
-console.log(sulaiman.getAge());
-// console.log(sulaiman.lang)
-//////////////////////////////////////////////
-
-interface working {
+  return total;
+};
+// todaysTransactions.gyda = 3;
+// console.log(todaysNet(todaysTransactions));
+////////////////////////////////////
+interface Students {
+  //   [index: string]: string | number | number[] | undefined;
   name: string;
-  instrument: string;
-  work(action: string): string;
+  GPA: number;
+  classes?: number[];
+}
+const student: Students = {
+  name: "sulaiman haladu yau",
+  GPA: 3.83,
+  classes: [100, 200, 300],
+};
+for (const key in student) {
+  console.log(`${student[key as keyof Students]}`);
 }
 
-class QuranReader implements working {
-  constructor(public name: string, public instrument: string) {}
-  work(action: String) {
-    return `${this.name} is ${action} the ${this.instrument}`;
-  }
-}
-const quranReader = new QuranReader("sulaimna ", "Holy QurAn");
-// console.log(quranReader.work("reading"));
+Object.keys(student).map((students) =>
+  console.log(`${student[students as keyof typeof student]}`)
+);
 
-//;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-class Peeps {
-  static count: number = 0;
-  static getCount() {
-    return Peeps.count;
-  }
-  public id: number;
-  constructor(public name: string, public age: number) {
-    this.id = ++Peeps.count;
-  }
-}
-const peep1 = new Peeps("suhaya", 22);
-const peep12 = new Peeps("suhaya2", 242);
-const peep13 = new Peeps("suhaya3", 2426);
-const peep14 = new Peeps("suhaya4", 26426);
-// console.log(Peeps.getCount());
-// console.log(peep13.id);
-////////////////////////////////////////////////
-//          Getters and Setters
-
-class Bands {
-  public dataSet: string[];
-  constructor() {
-    this.dataSet = [];
-  }
-  public get data(): string[] {
-    return this.dataSet;
-  }
-
-  public set data(data) {
-    if (
-      Array.isArray(data) &&
-      data.every((member) => typeof member === "string")
-    ) {
-      this.dataSet = data;
-    } else throw new Error("the value putted is not array of strings");
-    return;
-  }
-}
-const firstBand = new Bands();
-firstBand.data = ["suhaliman", "suhaya"];
-// firstBand.data = 'suhaya'
-console.log(firstBand.data);
-firstBand.data = [...firstBand.data, "new element ", "newer emelemnts", "888"];
-console.log(firstBand.data);
+const logStudInfo = (student: Students, key: keyof Students): void =>
+  console.log(`Student's ${key}: ${student[key]}`);
+logStudInfo(student, "name");
+/////////////////////////////////////////////////
+type Streams = "bonus" | "sidehustle" | "salary";
+type Incomes = Record<Streams, number | string>;
+const myMoney: Incomes = {
+  bonus: 33,
+  sidehustle: 19,
+  salary: 40,
+};
+for (const key in myMoney)
+  console.log(`${key}: ${myMoney[key as keyof typeof myMoney]}`);
