@@ -1,63 +1,86 @@
-interface transactionsObj {
-  readonly [index: string]: number;
-  pizza: number;
-  boha: number;
-  kunu: number;
-}
-// }interface transactions{
-//     pizza: number,
-//     boha: number,
-//     kunu:number
-// }
-const todaysTransactions: transactionsObj = {
-  pizza: 30,
-  boha: -23,
-  kunu: 33,
-};
-const kunus: string = "kunu";
-console.log(todaysTransactions[kunus]);
-console.log(todaysTransactions.kunu);
-console.log(todaysTransactions["kunu"]);
+const stringEch = <T>(arg: T): T => arg;
+// console.log(stringEch("suhaya"));
+// console.log(stringEch(["suhay", 22, ["suhay", 33]]));
+const isObj = <T>(arg: T): boolean =>
+  typeof arg === "object" && !Array.isArray(arg) && arg !== null;
+// console.log(isObj("suhya"));
+// console.log(isObj({ name: "suhya" }));
+// console.log(isObj(["suhya"]));
+// console.log(isObj(null));
 
-const todaysNet = (obj: transactionsObj) => {
-  let total = 0;
-  for (let index in obj) {
-    total += obj[index];
+const isTrue = <T>(arg: T): { arg: T; is: boolean } => {
+  if (Array.isArray(arg) && !arg.length) {
+    return { arg, is: false };
   }
-  return total;
+  if (isObj(arg) && !Object.keys(arg as keyof typeof arg))
+    return { arg, is: false };
+  return { arg, is: !!arg };
 };
-// todaysTransactions.gyda = 3;
-// console.log(todaysNet(todaysTransactions));
-////////////////////////////////////
-interface Students {
-  //   [index: string]: string | number | number[] | undefined;
-  name: string;
-  GPA: number;
-  classes?: number[];
+// console.log(isTrue("suhaya"));
+// console.log(isTrue(""));
+// console.log(isTrue(0));
+// console.log(isTrue([]));
+// console.log(isTrue([22]));
+// console.log(isTrue(null));
+interface boolCheack<T> {
+  value: T;
+  is: boolean;
 }
-const student: Students = {
-  name: "sulaiman haladu yau",
-  GPA: 3.83,
-  classes: [100, 200, 300],
+const checkIsTrue = <T>(arg: T): boolCheack<T> => {
+  if (Array.isArray(arg) && !arg.length) {
+    return { value: arg, is: false };
+  }
+  if (isObj(arg) && !Object.keys(arg as keyof typeof arg))
+    return { value: arg, is: false };
+  return { value: arg, is: !!arg };
 };
-for (const key in student) {
-  console.log(`${student[key as keyof Students]}`);
+interface hasId {
+  id: number;
 }
 
-Object.keys(student).map((students) =>
-  console.log(`${student[students as keyof typeof student]}`)
-);
-
-const logStudInfo = (student: Students, key: keyof Students): void =>
-  console.log(`Student's ${key}: ${student[key]}`);
-logStudInfo(student, "name");
-/////////////////////////////////////////////////
-type Streams = "bonus" | "sidehustle" | "salary";
-type Incomes = Record<Streams, number | string>;
-const myMoney: Incomes = {
-  bonus: 33,
-  sidehustle: 19,
-  salary: 40,
+const person = <T extends hasId>(user: T) => {
+  return user;
 };
-for (const key in myMoney)
-  console.log(`${key}: ${myMoney[key as keyof typeof myMoney]}`);
+// person({ name: "suhaya", id: 1 });
+// person({ name: "suhaya" });
+const getUserInfo = <T extends hasId, K extends keyof T>(
+  users: T[],
+  key: K
+): T[K][] => {
+  return users.map((user) => user[key]);
+};
+const myUsers = [
+  {
+    id: 1,
+    name: "sulaiman",
+    lang: "typescript",
+  },
+  {
+    id: 2,
+    name: "haladu",
+    lang: "hausa",
+  },
+];
+console.log("List of names ", getUserInfo(myUsers, "name"));
+console.log("List of id's ", getUserInfo(myUsers, "id"));
+console.log("List of Languages ", getUserInfo(myUsers, "lang"));
+
+class ObjSetter<T> {
+  private data: T;
+  constructor(value: T) {
+    this.data = value;
+  }
+  set state(value: T) {
+    this.data = value;
+  }
+  get state() {
+    return this.data;
+  }
+}
+const firstState = new ObjSetter("ushaya");
+firstState.state = "sulaiman";
+console.log(firstState.state);
+
+const secondState = new ObjSetter<(string | number | boolean)[]>(["sulaiman"]);
+secondState.state = [true, false, 22, "suhaya"];
+console.log(secondState.state);
